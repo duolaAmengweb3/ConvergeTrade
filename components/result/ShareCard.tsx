@@ -12,6 +12,23 @@ interface ShareCardProps {
   result: AnalysisResult;
 }
 
+// 根据指数获取卦象
+function getGuaSymbol(value: number): string {
+  if (value >= 80) return '☰'; // 乾
+  if (value >= 60) return '☱'; // 兑
+  if (value >= 40) return '☲'; // 离
+  if (value >= 20) return '☳'; // 震
+  return '☵'; // 坎
+}
+
+function getGuaName(value: number): string {
+  if (value >= 80) return '乾';
+  if (value >= 60) return '兑';
+  if (value >= 40) return '离';
+  if (value >= 20) return '震';
+  return '坎';
+}
+
 export default function ShareCard({ result }: ShareCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -68,84 +85,116 @@ export default function ShareCard({ result }: ShareCardProps) {
     window.open(url, '_blank');
   }, [result]);
 
+  const guaSymbol = getGuaSymbol(result.convergeIndex);
+  const guaName = getGuaName(result.convergeIndex);
+
   return (
     <>
       {/* Hidden card for generation */}
       <div className="fixed -left-[9999px] -top-[9999px]">
         <div
           ref={cardRef}
-          className="w-[400px] bg-bg-primary p-1"
+          className="w-[380px] bg-[#0a0a0b] p-5"
+          style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
         >
-          {/* Golden Border Containter */}
-          <div className="border border-accent-gold/50 p-6 relative overflow-hidden h-full">
-            {/* Background Texture */}
-            <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, #c9a962 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+          {/* Main Card */}
+          <div
+            className="relative border border-[#c9a962]/60 p-6"
+            style={{ background: 'linear-gradient(180deg, #0f0f10 0%, #0a0a0b 100%)' }}
+          >
+            {/* Corner Decorations */}
+            <div className="absolute top-0 left-0 w-6 h-6 border-l-2 border-t-2 border-[#c9a962]" />
+            <div className="absolute top-0 right-0 w-6 h-6 border-r-2 border-t-2 border-[#c9a962]" />
+            <div className="absolute bottom-0 left-0 w-6 h-6 border-l-2 border-b-2 border-[#c9a962]" />
+            <div className="absolute bottom-0 right-0 w-6 h-6 border-r-2 border-b-2 border-[#c9a962]" />
 
-            {/* Decorative Corners */}
-            <div className="absolute top-2 left-2 w-8 h-8 border-l-2 border-t-2 border-accent-gold" />
-            <div className="absolute top-2 right-2 w-8 h-8 border-r-2 border-t-2 border-accent-gold" />
-            <div className="absolute bottom-2 left-2 w-8 h-8 border-l-2 border-b-2 border-accent-gold" />
-            <div className="absolute bottom-2 right-2 w-8 h-8 border-r-2 border-b-2 border-accent-gold" />
+            {/* Header with Gua */}
+            <div className="text-center mb-6">
+              <div className="text-4xl text-[#c9a962] mb-2">{guaSymbol}</div>
+              <h2 className="text-xl text-[#f5f5f7] tracking-[0.2em] mb-1">
+                万象归盘
+              </h2>
+              <p className="text-[10px] text-[#8e8e93] uppercase tracking-[0.3em]">
+                ConvergeTrade
+              </p>
+            </div>
 
-            {/* Content */}
-            <div className="text-center relative z-10">
-
-              {/* Header */}
-              <div className="mb-8 pt-4">
-                <div className="w-12 h-12 mx-auto rounded-full border border-accent-gold flex items-center justify-center mb-3">
-                  <span className="text-accent-gold text-2xl font-serif">卦</span>
-                </div>
-                <h2 className="font-serif text-2xl text-text-primary tracking-[0.3em]">
-                  万象归盘
-                </h2>
-                <p className="text-xs text-text-secondary/60 mt-1 uppercase tracking-widest">ConvergeTrade</p>
-              </div>
-
-              {/* Main Index */}
-              <div className="mb-8 relative">
-                <div className="relative w-40 h-40 mx-auto flex items-center justify-center">
-                  {/* Decorative Rings */}
-                  <div className="absolute inset-0 border border-dotted border-accent-gold/30 rounded-full" />
-                  <div className="absolute inset-4 border border-accent-gold/50 rounded-full" />
-
-                  <div className="flex flex-col items-center">
-                    <span className="text-6xl font-serif text-accent-gold font-bold">{result.convergeIndex}</span>
-                    <span className="text-xs text-accent-jade uppercase tracking-[0.2em] mt-2">Index</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Keywords */}
-              <div className="flex flex-wrap justify-center gap-3 mb-8 px-4">
-                {result.keywords.map((keyword, i) => (
-                  <span
-                    key={i}
-                    className="px-3 py-1 bg-accent-gold/10 border border-accent-gold/20 text-accent-gold text-sm font-serif"
-                  >
-                    {keyword}
+            {/* Index Circle */}
+            <div className="flex justify-center mb-6">
+              <div className="relative w-32 h-32">
+                {/* Outer decorative ring */}
+                <div
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    border: '1px solid rgba(201, 169, 98, 0.3)',
+                  }}
+                />
+                {/* Progress ring background */}
+                <svg className="absolute inset-0 w-full h-full -rotate-90">
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r="58"
+                    fill="none"
+                    stroke="rgba(201, 169, 98, 0.15)"
+                    strokeWidth="3"
+                  />
+                  <circle
+                    cx="64"
+                    cy="64"
+                    r="58"
+                    fill="none"
+                    stroke="#c9a962"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeDasharray={`${(result.convergeIndex / 100) * 364} 364`}
+                  />
+                </svg>
+                {/* Center content */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="text-5xl font-bold text-[#c9a962]" style={{ fontFamily: 'Georgia, serif' }}>
+                    {result.convergeIndex}
                   </span>
-                ))}
-              </div>
-
-              {/* Summary line */}
-              <div className="mb-8 px-4">
-                <p className="text-text-primary/90 text-sm leading-relaxed border-t border-b border-border/50 py-4 font-light">
-                  {result.summary}
-                </p>
-              </div>
-
-              {/* Footer */}
-              <div className="flex justify-between items-end text-[10px] text-text-secondary/50 uppercase tracking-widest">
-                <div>
-                  <p>NO.{result.id.slice(0, 8).toUpperCase()}</p>
-                  <p>{new Date(result.createdAt).toLocaleDateString('zh-CN')} // 观测</p>
+                  <span className="text-[10px] text-[#4a9e8f] uppercase tracking-[0.15em] mt-1">
+                    {guaName} · Index
+                  </span>
                 </div>
-                {/* QR Code Placeholder */}
-                <div className="w-12 h-12 bg-white p-0.5">
-                  <div className="w-full h-full bg-bg-primary flex items-center justify-center text-[8px] text-center leading-none text-text-primary">
-                    扫描<br />归盘
-                  </div>
-                </div>
+              </div>
+            </div>
+
+            {/* Keywords */}
+            <div className="flex justify-center gap-2 mb-5">
+              {result.keywords.map((keyword, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1.5 text-xs text-[#c9a962] border border-[#c9a962]/30"
+                  style={{ background: 'rgba(201, 169, 98, 0.08)' }}
+                >
+                  {keyword}
+                </span>
+              ))}
+            </div>
+
+            {/* Divider */}
+            <div className="flex items-center gap-3 mb-4">
+              <div className="flex-1 h-px bg-[#c9a962]/20" />
+              <span className="text-[#c9a962]/50 text-xs">观象所得</span>
+              <div className="flex-1 h-px bg-[#c9a962]/20" />
+            </div>
+
+            {/* Summary */}
+            <p className="text-center text-[#f5f5f7]/85 text-sm leading-relaxed mb-5 px-2">
+              {result.summary}
+            </p>
+
+            {/* Footer */}
+            <div className="flex justify-between items-end pt-3 border-t border-[#c9a962]/10">
+              <div className="text-[10px] text-[#8e8e93]/60 uppercase tracking-wider">
+                <p>No.{result.id.slice(0, 8).toUpperCase()}</p>
+                <p>{new Date(result.createdAt).toLocaleDateString('zh-CN')}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-[10px] text-[#c9a962]/60 tracking-wider">converge-trade.vercel.app</p>
               </div>
             </div>
           </div>

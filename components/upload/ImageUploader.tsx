@@ -15,7 +15,7 @@ export default function ImageUploader({
   images,
   onAddImage,
   onRemoveImage,
-  maxImages = 2,
+  maxImages = 1,
 }: ImageUploaderProps) {
   const [isDragOver, setIsDragOver] = useState(false);
 
@@ -121,7 +121,6 @@ export default function ImageUploader({
           <input
             type="file"
             accept="image/jpeg,image/jpg,image/png,image/webp"
-            multiple
             onChange={handleFileSelect}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
           />
@@ -143,16 +142,18 @@ export default function ImageUploader({
               拖拽图片到这里，或点击选择
             </p>
             <p className="text-text-secondary text-sm">
-              支持 JPG、PNG、WebP，最多 {maxImages} 张
+              支持 JPG、PNG、WebP
             </p>
           </div>
         </motion.div>
       )}
 
       {/* Image count indicator */}
-      <p className="text-center text-text-secondary text-sm">
-        已上传 {images.length} / {maxImages} 张
-      </p>
+      {images.length > 0 && (
+        <p className="text-center text-accent-jade text-sm">
+          ✓ 已上传照片
+        </p>
+      )}
     </div>
   );
 }

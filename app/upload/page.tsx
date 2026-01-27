@@ -98,7 +98,7 @@ export default function UploadPage() {
             images={state.images}
             onAddImage={addImage}
             onRemoveImage={removeImage}
-            maxImages={2}
+            maxImages={1}
           />
         </div>
 
