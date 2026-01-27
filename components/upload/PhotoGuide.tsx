@@ -1,0 +1,113 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import Card from '@/components/ui/Card';
+
+const guidelines = [
+  {
+    icon: '✓',
+    title: '包含整个桌面',
+    description: '让 AI 能看到完整的交易环境',
+    good: true,
+  },
+  {
+    icon: '✓',
+    title: '光线充足清晰',
+    description: '避免过暗或过曝的照片',
+    good: true,
+  },
+  {
+    icon: '✗',
+    title: '避免个人隐私',
+    description: '遮挡或移除身份证件、密码等',
+    good: false,
+  },
+  {
+    icon: '✗',
+    title: '避免交易数据',
+    description: '账户余额、持仓信息等敏感内容',
+    good: false,
+  },
+];
+
+export default function PhotoGuide() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.2 }}
+    >
+      <Card variant="default" padding="md" className="mb-6">
+        <h3 className="font-medium text-text-primary mb-4 flex items-center gap-2">
+          <svg
+            className="w-5 h-5 text-accent-gold"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          拍摄建议
+        </h3>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {guidelines.map((guide, index) => (
+            <div
+              key={index}
+              className={`
+                flex items-start gap-3 p-3 rounded-lg
+                ${guide.good ? 'bg-accent-jade/5' : 'bg-red-500/5'}
+              `}
+            >
+              <span
+                className={`
+                  flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs
+                  ${
+                    guide.good
+                      ? 'bg-accent-jade/20 text-accent-jade'
+                      : 'bg-red-500/20 text-red-400'
+                  }
+                `}
+              >
+                {guide.icon}
+              </span>
+              <div>
+                <p className="text-sm text-text-primary font-medium">
+                  {guide.title}
+                </p>
+                <p className="text-xs text-text-secondary mt-0.5">
+                  {guide.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {/* Privacy notice */}
+      <div className="flex items-start gap-2 text-xs text-text-secondary">
+        <svg
+          className="w-4 h-4 flex-shrink-0 mt-0.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+          />
+        </svg>
+        <p>
+          照片仅用于本次分析，不会存储在服务器。EXIF 信息（位置、设备等）将在上传前自动移除。
+        </p>
+      </div>
+    </motion.div>
+  );
+}
