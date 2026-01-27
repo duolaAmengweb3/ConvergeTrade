@@ -95,6 +95,12 @@ interface GeminiParsedResponse {
     description: string;
     relatedObservations: number[];
   }>;
+  luckyItems?: Array<{
+    element: string;
+    item: string;
+    reason: string;
+    placement: string;
+  }>;
 }
 
 function parseGeminiResponse(
@@ -133,6 +139,12 @@ function parseGeminiResponse(
         ),
         completed: false,
       })),
+      luckyItems: (json.luckyItems || []).map((item) => ({
+        element: validateElement(item.element),
+        item: item.item || '开运摆件',
+        reason: item.reason || '调和五行，聚气纳福',
+        placement: item.placement || '置于桌面适当位置',
+      })),
       concern,
       imageCount,
     };
@@ -164,6 +176,13 @@ function validateImportance(importance: string): 'high' | 'medium' | 'low' {
   return validImportance.includes(importance)
     ? (importance as ReturnType<typeof validateImportance>)
     : 'medium';
+}
+
+function validateElement(element: string): '金' | '木' | '水' | '火' | '土' {
+  const validElements = ['金', '木', '水', '火', '土'];
+  return validElements.includes(element)
+    ? (element as ReturnType<typeof validateElement>)
+    : '土';
 }
 
 function generateId(): string {

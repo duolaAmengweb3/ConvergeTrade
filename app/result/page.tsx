@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import ConvergeIndex from '@/components/result/ConvergeIndex';
 import Observations from '@/components/result/Observations';
 import QuickActions from '@/components/result/QuickActions';
+import LuckyItems from '@/components/result/LuckyItems';
 import ShareCard from '@/components/result/ShareCard';
 import { getResultById } from '@/lib/storage';
 import { AnalysisResult } from '@/types';
@@ -175,6 +176,14 @@ export default function ResultPage() {
 
         {/* Quick Actions */}
         <QuickActions suggestions={result.suggestions} />
+
+        {/* Lucky Items */}
+        {result.luckyItems && result.luckyItems.length > 0 && (
+          <>
+            <div className="my-8 border-t border-border" />
+            <LuckyItems items={result.luckyItems} />
+          </>
+        )}
 
         {/* Share Card */}
         <ShareCard result={result} />

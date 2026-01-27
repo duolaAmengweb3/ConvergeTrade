@@ -46,6 +46,14 @@ export interface Suggestion {
   completed: boolean;
 }
 
+// 开运物品推荐
+export interface LuckyItem {
+  element: '金' | '木' | '水' | '火' | '土';
+  item: string;
+  reason: string;
+  placement: string;
+}
+
 export interface AnalysisResult {
   id: string;
   createdAt: string;
@@ -56,6 +64,7 @@ export interface AnalysisResult {
   blessingWord: string;      // 开运箴言
   observations: Observation[];
   suggestions: Suggestion[];
+  luckyItems: LuckyItem[];   // 开运物品推荐
   concern: ConcernType;
   imageCount: number;
 }
