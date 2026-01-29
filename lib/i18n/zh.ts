@@ -36,6 +36,19 @@ export const zh = {
     trustPrivacy: '隐私保护',
     trustOther: '其它',
     trustInstant: '即时演算',
+    // 双入口
+    fengshui: {
+      title: '观象定势',
+      subtitle: '环境能量场诊断',
+      desc: '拍摄工作环境，诊断环境风水格局',
+      btn: '开始堪舆',
+    },
+    itemMatch: {
+      title: '择物有数',
+      subtitle: '人物五行合契',
+      desc: '上传物品照片，测算五行契合度',
+      btn: '开始择物',
+    },
   },
 
   // Landing Page - Value Cards
@@ -378,6 +391,91 @@ export const zh = {
       '亏钱不可怕，漏财才可怕',
       '背后无靠山，如何扛得住回撤',
     ],
+  },
+
+  // 择物有数
+  itemMatch: {
+    upload: {
+      steps: ['上传物品', '生辰信息', '合契分析'],
+      title: '上传物品照片',
+      subtitle: '拍下你想测算的物品，我们将分析它与你的五行契合度',
+      guide: {
+        title: '拍摄建议',
+        tip1: '确保物品主体清晰可见',
+        tip2: '光线充足，能看清材质和颜色',
+        tip3: '单个物品为主，避免杂乱背景',
+        tip4: '不要上传二维码、截图、纯文字图片',
+      },
+      itemName: '物品名称（可选）',
+      itemNamePlaceholder: '如：紫水晶手串',
+      materialHint: '材质提示（可选）',
+      materialHintPlaceholder: '如：天然水晶、黄花梨木',
+      nextStep: '下一步：输入生辰',
+    },
+    birth: {
+      title: '生辰八字',
+      subtitle: '择物有数需要您的生辰信息来分析五行契合度',
+      required: '* 此功能需要生辰信息来进行五行匹配分析',
+      btnAnalyze: '开始合契分析',
+    },
+    generating: {
+      title: '合契师正在推演...',
+      invalidItem: '请上传物品照片',
+      invalidItemHint: '请上传饰品、摆件、日用品等实物照片，二维码、截图等无法分析',
+      phases: {
+        observe: '识物',
+        observeDesc: '辨材质、察颜色、观形态...',
+        analyze: '合盘',
+        analyzeDesc: '推演五行，测算契合...',
+        converge: '成象',
+        convergeDesc: '生成合契结论...',
+      },
+    },
+    result: {
+      compatibilityIndex: '合契指数',
+      verdict: {
+        fit: '相宜',
+        adjustable: '可调',
+        unfit: '不宜',
+      },
+      itemProfile: {
+        title: '物品五行画像',
+        primary: '主五行',
+        secondary: '副五行',
+        evidence: '识别依据',
+      },
+      userProfile: {
+        title: '你的五行需求',
+        need: '喜用',
+        avoid: '忌讳',
+      },
+      analysis: {
+        title: '合契分析',
+      },
+      classics: {
+        title: '典籍口诀',
+      },
+      trading: {
+        title: '交易员心法',
+        strengths: '利于交易',
+        cautions: '需要注意',
+        bestTiming: '最佳使用时机',
+      },
+      recommendations: {
+        title: '使用建议',
+        doNow: '立即可做',
+        howToUse: '使用场景',
+        pairing: '搭配建议',
+        alternatives: '替代推荐',
+        tips: '建议',
+        avoid: '注意',
+      },
+      shareCard: {
+        title: '择物有数',
+        btnSave: '保存合契卡',
+      },
+      btnNewAnalysis: '测算新物品',
+    },
   },
 };
 

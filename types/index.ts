@@ -175,3 +175,130 @@ export interface HistoryRecord {
   summary: string;
   concern: ConcernType;
 }
+
+// ==================== 择物有数类型 ====================
+
+// 五行元素类型
+export type WuxingElement = '金' | '木' | '水' | '火' | '土';
+
+// 物品可见特征
+export interface ItemVisibleFeatures {
+  materialGuess: Array<'metal' | 'wood' | 'glass' | 'stone' | 'ceramic' | 'plastic' | 'crystal' | 'fabric' | 'unknown'>;
+  colors: string[];
+  shapeKeywords: Array<'round' | 'square' | 'sharp' | 'soft' | 'flowing' | 'long' | 'flat' | 'irregular'>;
+  functionalSemantics: Array<'wearable' | 'decor' | 'lighting' | 'tool' | 'container' | 'spiritual' | 'unknown'>;
+}
+
+// 物品五行画像
+export interface ItemWuxingProfile {
+  primary: WuxingElement;
+  secondary: WuxingElement[];
+  scores: {
+    metal: number;
+    wood: number;
+    water: number;
+    fire: number;
+    earth: number;
+  };
+  evidence: string[];
+  uncertainty: number;
+}
+
+// 用户五行需求
+export interface UserWuxingNeed {
+  assumptionLevel: 'low' | 'medium' | 'high';
+  balance: {
+    metal: number;
+    wood: number;
+    water: number;
+    fire: number;
+    earth: number;
+  };
+  need: WuxingElement[];
+  avoid: WuxingElement[];
+  notes: string[];
+}
+
+// 合契结论
+export interface CompatibilityResult {
+  score: number;
+  verdict: '相宜' | '可调' | '不宜';
+  keywords: string[];
+  reasoningBullets: Array<{
+    claim: string;
+    because: string[];
+  }>;
+}
+
+// 使用建议
+export interface ItemRecommendations {
+  doNow: string[];
+  howToUse: Array<{
+    scenario: string;
+    tips: string[];
+    avoid: string[];
+  }>;
+  pairing: string[];
+  alternatives: string[];
+}
+
+// 分享卡片
+export interface ItemShareCard {
+  title: string;
+  oneLiner: string;
+  score: number;
+  tags: string[];
+}
+
+// 经典典籍引用
+export interface ClassicReference {
+  book: string;
+  quote: string;
+  interpretation: string;
+}
+
+// 命理口诀
+export interface Formula {
+  name: string;
+  content: string;
+}
+
+// 交易建议
+export interface TradingAdvice {
+  summary: string;
+  strengths: string[];
+  cautions: string[];
+  bestTiming: string;
+}
+
+// 择物有数完整分析结果
+export interface ItemMatchResult {
+  id: string;
+  createdAt: string;
+  isValidItem: boolean;
+  invalidReason?: string;
+  itemSummary: string;
+  visibleFeatures: ItemVisibleFeatures;
+  wuxingProfile: ItemWuxingProfile;
+  classicReference?: ClassicReference;
+  formulas?: Formula[];
+  safetyNotes: string[];
+  userWuxing: UserWuxingNeed;
+  compatibility: CompatibilityResult;
+  recommendations: ItemRecommendations;
+  tradingAdvice?: TradingAdvice;
+  shareCard: ItemShareCard;
+  disclaimer: string;
+  userImage?: string;
+}
+
+// 择物有数历史记录
+export interface ItemMatchHistoryRecord {
+  id: string;
+  createdAt: string;
+  itemSummary: string;
+  score: number;
+  verdict: '相宜' | '可调' | '不宜';
+  keywords: string[];
+  userImage?: string;
+}

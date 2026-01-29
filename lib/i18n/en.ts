@@ -38,6 +38,19 @@ export const en: TranslationKeys = {
     trustPrivacy: 'Privacy Protected',
     trustOther: 'Secure',
     trustInstant: 'Instant Analysis',
+    // Dual Entry
+    fengshui: {
+      title: 'Feng Shui',
+      subtitle: 'Environment Analysis',
+      desc: 'Capture your trading desk for feng shui diagnosis',
+      btn: 'Start Analysis',
+    },
+    itemMatch: {
+      title: 'Item Match',
+      subtitle: 'Five Elements Affinity',
+      desc: 'Upload item photo to check compatibility',
+      btn: 'Start Matching',
+    },
   },
 
   // Landing Page - Value Cards
@@ -380,5 +393,90 @@ export const en: TranslationKeys = {
       'Losing money is fine, leaking fortune is not',
       'Without backing, how can you withstand drawdowns',
     ],
+  },
+
+  // Item Match
+  itemMatch: {
+    upload: {
+      steps: ['Upload Item', 'Birth Info', 'Compatibility'],
+      title: 'Upload Item Photo',
+      subtitle: 'Capture the item you want to analyze for Five Elements compatibility',
+      guide: {
+        title: 'Photo Tips',
+        tip1: 'Make sure the item is clearly visible',
+        tip2: 'Good lighting to see materials and colors',
+        tip3: 'Focus on single item, avoid cluttered background',
+        tip4: 'Do not upload QR codes, screenshots, or text images',
+      },
+      itemName: 'Item Name (Optional)',
+      itemNamePlaceholder: 'e.g., Amethyst Bracelet',
+      materialHint: 'Material Hint (Optional)',
+      materialHintPlaceholder: 'e.g., Natural Crystal, Rosewood',
+      nextStep: 'Next: Birth Info',
+    },
+    birth: {
+      title: 'Birth Information',
+      subtitle: 'Item Match requires your birth info for Five Elements compatibility analysis',
+      required: '* Birth information is required for Five Elements matching',
+      btnAnalyze: 'Start Compatibility Analysis',
+    },
+    generating: {
+      title: 'Analyzing compatibility...',
+      invalidItem: 'Please Upload an Item Photo',
+      invalidItemHint: 'Please upload photos of jewelry, decorations, or daily items. QR codes and screenshots cannot be analyzed.',
+      phases: {
+        observe: 'Identify',
+        observeDesc: 'Analyzing material, color, form...',
+        analyze: 'Match',
+        analyzeDesc: 'Calculating Five Elements compatibility...',
+        converge: 'Conclude',
+        convergeDesc: 'Generating compatibility result...',
+      },
+    },
+    result: {
+      compatibilityIndex: 'Compatibility Index',
+      verdict: {
+        fit: 'Compatible',
+        adjustable: 'Adjustable',
+        unfit: 'Incompatible',
+      },
+      itemProfile: {
+        title: 'Item Five Elements Profile',
+        primary: 'Primary Element',
+        secondary: 'Secondary Element',
+        evidence: 'Identification Basis',
+      },
+      userProfile: {
+        title: 'Your Five Elements Need',
+        need: 'Favorable',
+        avoid: 'Unfavorable',
+      },
+      analysis: {
+        title: 'Compatibility Analysis',
+      },
+      classics: {
+        title: 'Classic Formulas',
+      },
+      trading: {
+        title: 'Trading Wisdom',
+        strengths: 'Trading Benefits',
+        cautions: 'Cautions',
+        bestTiming: 'Best Timing',
+      },
+      recommendations: {
+        title: 'Usage Recommendations',
+        doNow: 'Immediate Actions',
+        howToUse: 'Usage Scenarios',
+        pairing: 'Pairing Suggestions',
+        alternatives: 'Alternatives',
+        tips: 'Tips',
+        avoid: 'Avoid',
+      },
+      shareCard: {
+        title: 'Item Match',
+        btnSave: 'Save Card',
+      },
+      btnNewAnalysis: 'Analyze New Item',
+    },
   },
 };
