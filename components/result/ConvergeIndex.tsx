@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from '@/lib/i18n/context';
 
 interface ConvergeIndexProps {
   value: number;
@@ -15,6 +16,7 @@ export default function ConvergeIndex({
   summary,
 }: ConvergeIndexProps) {
   const [displayValue, setDisplayValue] = useState(0);
+  const t = useTranslation();
 
   // Animate the number
   useEffect(() => {
@@ -50,11 +52,11 @@ export default function ConvergeIndex({
   };
 
   const getLabel = () => {
-    if (value >= 80) return '上上大吉';
-    if (value >= 60) return '中平之局';
-    if (value >= 40) return '有碍观瞻';
-    if (value >= 20) return '急需调整';
-    return '凶多吉少';
+    if (value >= 80) return t.result.convergeIndex.levels.excellent;
+    if (value >= 60) return t.result.convergeIndex.levels.good;
+    if (value >= 40) return t.result.convergeIndex.levels.fair;
+    if (value >= 20) return t.result.convergeIndex.levels.poor;
+    return t.result.convergeIndex.levels.bad;
   };
 
   return (
@@ -110,7 +112,7 @@ export default function ConvergeIndex({
 
         {/* Center content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-xs text-text-secondary uppercase tracking-[0.2em] mb-1">Index</span>
+          <span className="text-xs text-text-secondary uppercase tracking-[0.2em] mb-1">{t.result.convergeIndex.label}</span>
           <span className={`text-6xl font-serif font-bold tabular-nums tracking-tighter ${getColor()} drop-shadow-[0_0_15px_rgba(201,169,98,0.3)]`}>
             {displayValue}
           </span>
@@ -122,7 +124,7 @@ export default function ConvergeIndex({
 
       {/* Title */}
       <h2 className="font-serif text-3xl text-text-primary mb-6 tracking-wide">
-        <span className="border-b-2 border-accent-gold/30 pb-1">归盘指数</span>
+        <span className="border-b-2 border-accent-gold/30 pb-1">{t.result.convergeIndex.title}</span>
       </h2>
 
       {/* Keywords */}

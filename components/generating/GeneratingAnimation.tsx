@@ -2,38 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-
-const phases = [
-  {
-    id: 'observe',
-    title: '观象',
-    description: '察形辨气，观照桌案...',
-    duration: 3000,
-  },
-  {
-    id: 'analyze',
-    title: '理势',
-    description: '推演五行，勘定格局...',
-    duration: 3000,
-  },
-  {
-    id: 'converge',
-    title: '成盘',
-    description: '汇聚天机，凝成卦象...',
-    duration: 3000,
-  },
-];
-
-const wisdoms = [
-  '藏风聚气，财运自来',
-  '明堂开阔，视野无疆',
-  '靠山稳固，持仓有底',
-  '五行调和，进退有度',
-  '静水流深，大盈若冲',
-  '顺势而为，不逆天时',
-  '定心凝神，方可观势',
-  '环境即心境，心净则明',
-];
+import { useTranslation } from '@/lib/i18n/context';
 
 interface GeneratingAnimationProps {
   onComplete?: () => void;
@@ -42,9 +11,33 @@ interface GeneratingAnimationProps {
 export default function GeneratingAnimation({
   onComplete,
 }: GeneratingAnimationProps) {
+  const t = useTranslation();
   const [currentPhase, setCurrentPhase] = useState(0);
   const [currentWisdom, setCurrentWisdom] = useState(0);
   const [progress, setProgress] = useState(0);
+
+  const phases = [
+    {
+      id: 'observe',
+      title: t.generating.phases.observe,
+      description: t.generating.phases.observeDesc,
+      duration: 3000,
+    },
+    {
+      id: 'analyze',
+      title: t.generating.phases.analyze,
+      description: t.generating.phases.analyzeDesc,
+      duration: 3000,
+    },
+    {
+      id: 'converge',
+      title: t.generating.phases.converge,
+      description: t.generating.phases.convergeDesc,
+      duration: 3000,
+    },
+  ];
+
+  const wisdoms = t.generating.wisdoms;
 
   // Phase progression
   useEffect(() => {
@@ -82,7 +75,7 @@ export default function GeneratingAnimation({
     }, 4000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [wisdoms.length]);
 
   const phase = phases[currentPhase];
 

@@ -7,13 +7,7 @@ import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Stepper from '@/components/ui/Stepper';
-
-const steps = [
-  { id: 1, label: '上传' },
-  { id: 2, label: '困扰' },
-  { id: 3, label: '生辰' },
-  { id: 4, label: '结果' },
-];
+import { useTranslation } from '@/lib/i18n/context';
 
 type TabType = 'datetime' | 'bazi';
 
@@ -21,6 +15,9 @@ export default function BirthPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabType>('datetime');
   const [hasData, setHasData] = useState(false);
+  const t = useTranslation();
+
+  const steps = t.birth.steps.map((label, i) => ({ id: i + 1, label }));
 
   // Datetime form
   const [year, setYear] = useState('');
@@ -88,6 +85,21 @@ export default function BirthPage() {
   const isBaziValid = yearGanzhi && monthGanzhi && dayGanzhi;
   const isFormValid = activeTab === 'datetime' ? isDatetimeValid : isBaziValid;
 
+  const hourOptions = [
+    { value: '0', label: t.birth.hours.zi },
+    { value: '2', label: t.birth.hours.chou },
+    { value: '4', label: t.birth.hours.yin },
+    { value: '6', label: t.birth.hours.mao },
+    { value: '8', label: t.birth.hours.chen },
+    { value: '10', label: t.birth.hours.si },
+    { value: '12', label: t.birth.hours.wu },
+    { value: '14', label: t.birth.hours.wei },
+    { value: '16', label: t.birth.hours.shen },
+    { value: '18', label: t.birth.hours.you },
+    { value: '20', label: t.birth.hours.xu },
+    { value: '22', label: t.birth.hours.hai },
+  ];
+
   return (
     <div className="min-h-screen py-8 px-4">
       <div className="max-w-lg mx-auto">
@@ -110,11 +122,11 @@ export default function BirthPage() {
                 d="M15 19l-7-7 7-7"
               />
             </svg>
-            返回困扰选择
+            {t.birth.backConcern}
           </Link>
-          <h1 className="font-serif text-2xl text-text-primary">生辰八字</h1>
+          <h1 className="font-serif text-2xl text-text-primary">{t.birth.title}</h1>
           <p className="text-text-secondary mt-2">
-            填写生辰可让观象师结合您的命理五行，给出更精准的风水建议
+            {t.birth.subtitle}
           </p>
         </div>
 
@@ -131,7 +143,7 @@ export default function BirthPage() {
                 : 'bg-bg-secondary text-text-secondary hover:text-text-primary'
             }`}
           >
-            公历日期
+            {t.birth.tabDatetime}
           </button>
           <button
             onClick={() => setActiveTab('bazi')}
@@ -141,7 +153,7 @@ export default function BirthPage() {
                 : 'bg-bg-secondary text-text-secondary hover:text-text-primary'
             }`}
           >
-            八字直填
+            {t.birth.tabBazi}
           </button>
         </div>
 
@@ -156,7 +168,7 @@ export default function BirthPage() {
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block text-sm text-text-secondary mb-1">
-                    年份 *
+                    {t.birth.year} {t.birth.required}
                   </label>
                   <input
                     type="number"
@@ -168,7 +180,7 @@ export default function BirthPage() {
                 </div>
                 <div>
                   <label className="block text-sm text-text-secondary mb-1">
-                    月份 *
+                    {t.birth.month} {t.birth.required}
                   </label>
                   <input
                     type="number"
@@ -182,7 +194,7 @@ export default function BirthPage() {
                 </div>
                 <div>
                   <label className="block text-sm text-text-secondary mb-1">
-                    日期 *
+                    {t.birth.day} {t.birth.required}
                   </label>
                   <input
                     type="number"
@@ -197,26 +209,19 @@ export default function BirthPage() {
               </div>
               <div>
                 <label className="block text-sm text-text-secondary mb-1">
-                  出生时辰（可选）
+                  {t.birth.hour}
                 </label>
                 <select
                   value={hour}
                   onChange={(e) => setHour(e.target.value)}
                   className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-text-primary focus:border-accent-gold focus:outline-none"
                 >
-                  <option value="">不确定</option>
-                  <option value="0">子时 (23:00-01:00)</option>
-                  <option value="2">丑时 (01:00-03:00)</option>
-                  <option value="4">寅时 (03:00-05:00)</option>
-                  <option value="6">卯时 (05:00-07:00)</option>
-                  <option value="8">辰时 (07:00-09:00)</option>
-                  <option value="10">巳时 (09:00-11:00)</option>
-                  <option value="12">午时 (11:00-13:00)</option>
-                  <option value="14">未时 (13:00-15:00)</option>
-                  <option value="16">申时 (15:00-17:00)</option>
-                  <option value="18">酉时 (17:00-19:00)</option>
-                  <option value="20">戌时 (19:00-21:00)</option>
-                  <option value="22">亥时 (21:00-23:00)</option>
+                  <option value="">{t.birth.hourUnknown}</option>
+                  {hourOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
             </motion.div>
@@ -229,11 +234,11 @@ export default function BirthPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-sm text-text-secondary mb-1">
-                    年柱 *
+                    {t.birth.yearPillar} {t.birth.required}
                   </label>
                   <input
                     type="text"
-                    placeholder="如：甲子"
+                    placeholder="甲子"
                     value={yearGanzhi}
                     onChange={(e) => setYearGanzhi(e.target.value)}
                     className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-text-primary placeholder:text-text-secondary/50 focus:border-accent-gold focus:outline-none"
@@ -241,11 +246,11 @@ export default function BirthPage() {
                 </div>
                 <div>
                   <label className="block text-sm text-text-secondary mb-1">
-                    月柱 *
+                    {t.birth.monthPillar} {t.birth.required}
                   </label>
                   <input
                     type="text"
-                    placeholder="如：丙寅"
+                    placeholder="丙寅"
                     value={monthGanzhi}
                     onChange={(e) => setMonthGanzhi(e.target.value)}
                     className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-text-primary placeholder:text-text-secondary/50 focus:border-accent-gold focus:outline-none"
@@ -253,11 +258,11 @@ export default function BirthPage() {
                 </div>
                 <div>
                   <label className="block text-sm text-text-secondary mb-1">
-                    日柱 *
+                    {t.birth.dayPillar} {t.birth.required}
                   </label>
                   <input
                     type="text"
-                    placeholder="如：戊辰"
+                    placeholder="戊辰"
                     value={dayGanzhi}
                     onChange={(e) => setDayGanzhi(e.target.value)}
                     className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-text-primary placeholder:text-text-secondary/50 focus:border-accent-gold focus:outline-none"
@@ -265,11 +270,11 @@ export default function BirthPage() {
                 </div>
                 <div>
                   <label className="block text-sm text-text-secondary mb-1">
-                    时柱（可选）
+                    {t.birth.hourPillar}
                   </label>
                   <input
                     type="text"
-                    placeholder="如：甲午"
+                    placeholder="甲午"
                     value={hourGanzhi}
                     onChange={(e) => setHourGanzhi(e.target.value)}
                     className="w-full px-3 py-2 bg-bg-tertiary border border-border rounded-lg text-text-primary placeholder:text-text-secondary/50 focus:border-accent-gold focus:outline-none"
@@ -295,7 +300,7 @@ export default function BirthPage() {
               d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
             />
           </svg>
-          生辰信息仅用于本次五行分析，不会存储在服务器，阅后即焚。
+          {t.birth.privacyNote}
         </p>
 
         {/* Buttons */}
@@ -306,10 +311,10 @@ export default function BirthPage() {
             onClick={handleNext}
             disabled={!isFormValid}
           >
-            开始归盘分析
+            {t.birth.btnStart}
           </Button>
           <Button variant="ghost" fullWidth onClick={handleSkip}>
-            跳过此步骤
+            {t.birth.btnSkip}
           </Button>
         </div>
       </div>

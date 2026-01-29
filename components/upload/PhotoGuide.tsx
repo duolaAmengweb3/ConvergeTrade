@@ -2,35 +2,38 @@
 
 import { motion } from 'framer-motion';
 import Card from '@/components/ui/Card';
-
-const guidelines = [
-  {
-    icon: '✓',
-    title: '包含整个桌面',
-    description: '让 AI 能看到完整的交易环境',
-    good: true,
-  },
-  {
-    icon: '✓',
-    title: '光线充足清晰',
-    description: '避免过暗或过曝的照片',
-    good: true,
-  },
-  {
-    icon: '✗',
-    title: '避免个人隐私',
-    description: '遮挡或移除身份证件、密码等',
-    good: false,
-  },
-  {
-    icon: '✗',
-    title: '避免交易数据',
-    description: '账户余额、持仓信息等敏感内容',
-    good: false,
-  },
-];
+import { useTranslation } from '@/lib/i18n/context';
 
 export default function PhotoGuide() {
+  const t = useTranslation();
+
+  const guidelines = [
+    {
+      icon: '✓',
+      title: t.upload.guideFullDesk,
+      description: t.upload.guideFullDeskDesc,
+      good: true,
+    },
+    {
+      icon: '✓',
+      title: t.upload.guideLight,
+      description: t.upload.guideLightDesc,
+      good: true,
+    },
+    {
+      icon: '✗',
+      title: t.upload.guidePrivacy,
+      description: t.upload.guidePrivacyDesc,
+      good: false,
+    },
+    {
+      icon: '✗',
+      title: t.upload.guideData,
+      description: t.upload.guideDataDesc,
+      good: false,
+    },
+  ];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -52,7 +55,7 @@ export default function PhotoGuide() {
               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          拍摄建议
+          {t.upload.photoGuideTitle}
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -105,7 +108,7 @@ export default function PhotoGuide() {
           />
         </svg>
         <p>
-          照片仅用于本次分析，不会存储在服务器。EXIF 信息（位置、设备等）将在上传前自动移除。
+          {t.upload.privacyNote}
         </p>
       </div>
     </motion.div>

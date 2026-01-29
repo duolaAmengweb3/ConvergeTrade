@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UploadedImage } from '@/types';
+import { useTranslation } from '@/lib/i18n/context';
 
 interface ImageUploaderProps {
   images: UploadedImage[];
@@ -18,6 +19,7 @@ export default function ImageUploader({
   maxImages = 1,
 }: ImageUploaderProps) {
   const [isDragOver, setIsDragOver] = useState(false);
+  const t = useTranslation();
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -93,7 +95,7 @@ export default function ImageUploader({
             </button>
             {image.compressed && (
               <span className="absolute bottom-3 left-3 px-2 py-1 bg-black/50 text-white text-xs rounded">
-                已压缩
+                {t.upload.compressed}
               </span>
             )}
           </motion.div>
@@ -139,10 +141,10 @@ export default function ImageUploader({
               />
             </svg>
             <p className="text-text-primary mb-2">
-              拖拽图片到这里，或点击选择
+              {t.upload.dropzone}
             </p>
             <p className="text-text-secondary text-sm">
-              支持 JPG、PNG、WebP
+              {t.upload.supportedFormats}
             </p>
           </div>
         </motion.div>
@@ -151,7 +153,7 @@ export default function ImageUploader({
       {/* Image count indicator */}
       {images.length > 0 && (
         <p className="text-center text-accent-jade text-sm">
-          ✓ 已上传照片
+          {t.upload.uploaded}
         </p>
       )}
     </div>

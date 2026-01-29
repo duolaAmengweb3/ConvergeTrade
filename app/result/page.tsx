@@ -6,18 +6,23 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Button from '@/components/ui/Button';
 import ConvergeIndex from '@/components/result/ConvergeIndex';
+import FiveElementChart from '@/components/result/FiveElementChart';
+import LayoutScoreChart from '@/components/result/LayoutScoreChart';
 import Observations from '@/components/result/Observations';
 import QuickActions from '@/components/result/QuickActions';
 import LuckyItems from '@/components/result/LuckyItems';
 import ShareCard from '@/components/result/ShareCard';
 import { getResultById } from '@/lib/storage';
 import { AnalysisResult } from '@/types';
+import { useTranslation, useI18n } from '@/lib/i18n/context';
 
 export default function ResultPage() {
   const router = useRouter();
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [loading, setLoading] = useState(true);
   const hasLoadedRef = useRef(false);
+  const t = useTranslation();
+  const { locale } = useI18n();
 
   useEffect(() => {
     // Prevent double execution in React strict mode
@@ -85,13 +90,13 @@ export default function ResultPage() {
                 d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
               />
             </svg>
-            首页
+            {t.result.navHome}
           </Link>
           <Link
             href="/history"
             className="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors"
           >
-            历史记录
+            {t.result.navHistory}
             <svg
               className="w-5 h-5"
               fill="none"
@@ -158,11 +163,27 @@ export default function ResultPage() {
                 />
               </svg>
               <span>
-                <span className="text-text-secondary/70">观象所见：</span>
+                <span className="text-text-secondary/70">{t.result.imageDescription}</span>
                 {result.imageDescription}
               </span>
             </p>
           </motion.div>
+        )}
+
+        {/* Five Element Analysis */}
+        {result.fiveElementAnalysis && (
+          <>
+            <div className="my-8 border-t border-border" />
+            <FiveElementChart analysis={result.fiveElementAnalysis} />
+          </>
+        )}
+
+        {/* Layout Score */}
+        {result.layoutScore && (
+          <>
+            <div className="my-8 border-t border-border" />
+            <LayoutScoreChart score={result.layoutScore} />
+          </>
         )}
 
         {/* Divider */}
@@ -185,6 +206,39 @@ export default function ResultPage() {
           </>
         )}
 
+        {/* Trading Advice */}
+        {result.tradingAdvice && (
+          <>
+            <div className="my-8 border-t border-border" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9 }}
+              className="bg-gradient-to-br from-accent-gold/10 to-accent-jade/5 rounded-xl p-5 border border-accent-gold/20"
+            >
+              <h3 className="font-serif text-xl text-text-primary mb-3 flex items-center gap-2">
+                <svg
+                  className="w-5 h-5 text-accent-gold"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                  />
+                </svg>
+                {t.result.tradingAdvice}
+              </h3>
+              <p className="text-text-secondary leading-relaxed">
+                {result.tradingAdvice}
+              </p>
+            </motion.div>
+          </>
+        )}
+
         {/* Share Card */}
         <ShareCard result={result} />
 
@@ -200,7 +254,7 @@ export default function ResultPage() {
             fullWidth
             onClick={() => router.push('/upload')}
           >
-            开始新的分析
+            {t.result.btnNewAnalysis}
           </Button>
         </motion.div>
 
@@ -211,7 +265,7 @@ export default function ResultPage() {
           transition={{ delay: 1.2 }}
           className="text-center text-text-secondary/50 text-xs mt-6"
         >
-          分析时间：{new Date(result.createdAt).toLocaleString('zh-CN')}
+          {t.result.analysisTime}{new Date(result.createdAt).toLocaleString(locale === 'zh' ? 'zh-CN' : 'en-US')}
         </motion.p>
       </div>
     </div>

@@ -8,17 +8,14 @@ import Stepper from '@/components/ui/Stepper';
 import ImageUploader from '@/components/upload/ImageUploader';
 import PhotoGuide from '@/components/upload/PhotoGuide';
 import { useConverge } from '@/hooks/useConverge';
-
-const steps = [
-  { id: 1, label: '取象' },
-  { id: 2, label: '问卦' },
-  { id: 3, label: '排盘' },
-  { id: 4, label: '归盘' },
-];
+import { useTranslation } from '@/lib/i18n/context';
 
 export default function UploadPage() {
   const router = useRouter();
   const { state, addImage, removeImage, clearError } = useConverge();
+  const t = useTranslation();
+
+  const steps = t.upload.steps.map((label, i) => ({ id: i + 1, label }));
 
   const handleNext = () => {
     if (state.images.length === 0) {
@@ -55,9 +52,9 @@ export default function UploadPage() {
                 d="M15 19l-7-7 7-7"
               />
             </svg>
-            返回首页
+            {t.upload.backHome}
           </Link>
-          <h1 className="font-serif text-2xl text-text-primary">上传桌面照片</h1>
+          <h1 className="font-serif text-2xl text-text-primary">{t.upload.title}</h1>
         </div>
 
         {/* Stepper */}
@@ -110,7 +107,7 @@ export default function UploadPage() {
             onClick={handleNext}
             disabled={state.images.length === 0}
           >
-            下一步：选择困扰
+            {t.upload.nextStep}
           </Button>
         </div>
       </div>

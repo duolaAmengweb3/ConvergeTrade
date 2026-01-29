@@ -9,20 +9,23 @@ import Card from '@/components/ui/Card';
 import Modal from '@/components/ui/Modal';
 import { useHistory } from '@/hooks/useHistory';
 import { ConcernType } from '@/types';
-
-const concernLabels: Record<ConcernType, string> = {
-  restless: '心浮手躁',
-  scattered: '意散难凝',
-  sleepless: '夜深不止',
-  overtrading: '胜而不守',
-  chasing: '亏而不止',
-};
+import { useTranslation, useI18n } from '@/lib/i18n/context';
 
 export default function HistoryPage() {
   const router = useRouter();
   const { records, loading, getResult, remove, clearHistory } = useHistory();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [showClearModal, setShowClearModal] = useState(false);
+  const t = useTranslation();
+  const { locale } = useI18n();
+
+  const concernLabels: Record<ConcernType, string> = {
+    restless: t.concern.concerns.restless.title,
+    scattered: t.concern.concerns.scattered.title,
+    sleepless: t.concern.concerns.sleepless.title,
+    overtrading: t.concern.concerns.overtrading.title,
+    chasing: t.concern.concerns.chasing.title,
+  };
 
   const handleViewResult = (id: string) => {
     const result = getResult(id);
@@ -75,16 +78,16 @@ export default function HistoryPage() {
                   d="M15 19l-7-7 7-7"
                 />
               </svg>
-              返回首页
+              {t.history.backHome}
             </Link>
-            <h1 className="font-serif text-2xl text-text-primary">历史记录</h1>
+            <h1 className="font-serif text-2xl text-text-primary">{t.history.title}</h1>
           </div>
           {records.length > 0 && (
             <button
               onClick={() => setShowClearModal(true)}
               className="text-sm text-text-secondary hover:text-red-400 transition-colors"
             >
-              清空全部
+              {t.history.btnClearAll}
             </button>
           )}
         </div>
@@ -111,9 +114,9 @@ export default function HistoryPage() {
                 />
               </svg>
             </div>
-            <p className="text-text-secondary mb-6">暂无分析记录</p>
+            <p className="text-text-secondary mb-6">{t.history.empty}</p>
             <Link href="/upload">
-              <Button variant="primary">开始归盘</Button>
+              <Button variant="primary">{t.history.btnStart}</Button>
             </Link>
           </motion.div>
         ) : (
@@ -166,7 +169,7 @@ export default function HistoryPage() {
                           <span>·</span>
                           <span>
                             {new Date(record.createdAt).toLocaleDateString(
-                              'zh-CN'
+                              locale === 'zh' ? 'zh-CN' : 'en-US'
                             )}
                           </span>
                         </div>
@@ -206,17 +209,17 @@ export default function HistoryPage() {
         <Modal
           isOpen={!!deleteId}
           onClose={() => setDeleteId(null)}
-          title="删除记录"
+          title={t.history.deleteDialog.title}
           size="sm"
         >
-          <p className="text-text-secondary mb-6">确定要删除这条记录吗？此操作无法撤销。</p>
+          <p className="text-text-secondary mb-6">{t.history.deleteDialog.message}</p>
           <div className="flex gap-3">
             <Button
               variant="ghost"
               fullWidth
               onClick={() => setDeleteId(null)}
             >
-              取消
+              {t.common.cancel}
             </Button>
             <Button
               variant="primary"
@@ -224,7 +227,7 @@ export default function HistoryPage() {
               onClick={handleDelete}
               className="!bg-red-500 hover:!bg-red-600"
             >
-              删除
+              {t.common.delete}
             </Button>
           </div>
         </Modal>
@@ -233,11 +236,11 @@ export default function HistoryPage() {
         <Modal
           isOpen={showClearModal}
           onClose={() => setShowClearModal(false)}
-          title="清空全部记录"
+          title={t.history.clearDialog.title}
           size="sm"
         >
           <p className="text-text-secondary mb-6">
-            确定要清空所有历史记录吗？此操作无法撤销。
+            {t.history.clearDialog.message}
           </p>
           <div className="flex gap-3">
             <Button
@@ -245,7 +248,7 @@ export default function HistoryPage() {
               fullWidth
               onClick={() => setShowClearModal(false)}
             >
-              取消
+              {t.common.cancel}
             </Button>
             <Button
               variant="primary"
@@ -253,7 +256,7 @@ export default function HistoryPage() {
               onClick={handleClearAll}
               className="!bg-red-500 hover:!bg-red-600"
             >
-              清空全部
+              {t.history.btnClearAll}
             </Button>
           </div>
         </Modal>

@@ -4,18 +4,11 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Observation } from '@/types';
 import Card from '@/components/ui/Card';
+import { useTranslation } from '@/lib/i18n/context';
 
 interface ObservationsProps {
   observations: Observation[];
 }
-
-const categoryLabels: Record<Observation['category'], string> = {
-  environment: '环境氛围',
-  posture: '姿势工学',
-  objects: '桌面物品',
-  lighting: '光线照明',
-  organization: '整理收纳',
-};
 
 const categoryIcons: Record<Observation['category'], string> = {
   environment: '☰',
@@ -33,6 +26,21 @@ const importanceColors: Record<Observation['importance'], string> = {
 
 export default function Observations({ observations }: ObservationsProps) {
   const [expanded, setExpanded] = useState(false);
+  const t = useTranslation();
+
+  const categoryLabels: Record<Observation['category'], string> = {
+    environment: t.result.observations.categories.environment,
+    posture: t.result.observations.categories.posture,
+    objects: t.result.observations.categories.objects,
+    lighting: t.result.observations.categories.lighting,
+    organization: t.result.observations.categories.organization,
+  };
+
+  const importanceLabels: Record<Observation['importance'], string> = {
+    high: t.result.observations.importance.high,
+    medium: t.result.observations.importance.medium,
+    low: t.result.observations.importance.low,
+  };
 
   const displayObservations = expanded
     ? observations
@@ -64,7 +72,7 @@ export default function Observations({ observations }: ObservationsProps) {
             d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
           />
         </svg>
-        所见之象
+        {t.result.observations.title}
       </h3>
 
       <div className="space-y-3">
@@ -94,16 +102,22 @@ export default function Observations({ observations }: ObservationsProps) {
                         className={`text-xs px-2 py-0.5 rounded-full border ${importanceColors[obs.importance]
                           }`}
                       >
-                        {obs.importance === 'high'
-                          ? '重要'
-                          : obs.importance === 'medium'
-                            ? '中等'
-                            : '轻微'}
+                        {importanceLabels[obs.importance]}
                       </span>
                     </div>
 
                     {/* Content */}
                     <p className="text-text-primary">{obs.content}</p>
+
+                    {/* Impact on trading */}
+                    {obs.impact && (
+                      <p className="mt-2 text-sm text-accent-gold/90 flex items-start gap-1.5">
+                        <svg className="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                        <span>{t.result.observations.impact}{obs.impact}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
               </Card>
@@ -120,7 +134,7 @@ export default function Observations({ observations }: ObservationsProps) {
         >
           {expanded ? (
             <>
-              收起
+              {t.result.observations.collapse}
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -137,7 +151,7 @@ export default function Observations({ observations }: ObservationsProps) {
             </>
           ) : (
             <>
-              查看全部 {observations.length} 条
+              {t.result.observations.showAll.replace('{count}', String(observations.length))}
               <svg
                 className="w-4 h-4"
                 fill="none"

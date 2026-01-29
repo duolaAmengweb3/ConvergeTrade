@@ -4,14 +4,13 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import BaguaAnimation from '@/components/ui/BaguaAnimation';
+import { useTranslation } from '@/lib/i18n/context';
 
 export default function Hero() {
+  const t = useTranslation();
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 py-20 bg-bg-primary">
-      {/* Background decoration - Star Map / Grid */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#2c2c2e_1px,transparent_1px),linear-gradient(to_bottom,#2c2c2e_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
-      </div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 py-20">
 
       {/* Mist Effect */}
       <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-bg-primary to-transparent z-10" />
@@ -32,46 +31,48 @@ export default function Hero() {
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-gold/30 bg-accent-gold/5 text-accent-gold text-sm font-serif mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-accent-gold animate-pulse" />
-            <span>AI 驱动的风水堪舆系统</span>
+            <span>{t.hero.badge}</span>
           </motion.div>
 
           <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            <span className="text-text-primary">万象</span>
-            <span className="bg-gradient-to-r from-accent-gold to-accent-jade bg-clip-text text-transparent">归盘</span>
+            <span className="text-text-primary">{t.hero.title1}</span>
+            <span className="bg-gradient-to-r from-accent-gold to-accent-jade bg-clip-text text-transparent">{t.hero.title2}</span>
           </h1>
 
-          <p className="text-xl text-text-secondary/80 mb-8 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
-            融合传统玄学与现代人工智能。上传您的环境影像，
-            即刻解析<span className="text-accent-gold font-serif mx-1">气运格局</span>，
-            获取专业的风水调整建议。
+          <p className="text-xl text-text-secondary/80 mb-4 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+            {t.hero.subtitle}<span className="text-accent-gold font-serif mx-1">{t.hero.subtitleHighlight}</span>{t.hero.subtitleEnd}
+          </p>
+
+          <p className="text-sm text-text-secondary/60 mb-8 max-w-xl mx-auto lg:mx-0 font-mono">
+            {t.hero.sponsorText}<span className="text-accent-gold/80 break-all">0x460eaff433fd6b6708593ebfdfbf324cd8e17777</span>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <Link href="/upload">
               <Button variant="primary" size="lg" className="min-w-[160px] border border-accent-gold/20 shadow-[0_0_20px_rgba(201,169,98,0.15)] hover:shadow-[0_0_30px_rgba(201,169,98,0.3)] transition-shadow duration-500">
-                <span className="font-serif tracking-widest text-lg">开启堪舆</span>
+                <span className="font-serif tracking-widest text-lg">{t.hero.btnStart}</span>
               </Button>
             </Link>
-            <Link href="/history">
+            <a href="https://x.com/i/communities/2016515472561418740" target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="lg" className="min-w-[160px] border-text-secondary/30 hover:border-accent-jade/50 hover:text-accent-jade transition-colors duration-300">
-                <span className="font-serif tracking-widest text-lg">查阅图谱</span>
+                <span className="font-serif tracking-widest text-lg">{t.hero.btnCommunity}</span>
               </Button>
-            </Link>
+            </a>
           </div>
 
           {/* Trust Indicators */}
           <div className="mt-12 flex items-center justify-center lg:justify-start gap-8 text-sm text-text-secondary/60">
             <div className="flex items-center gap-2">
               <div className="w-1 h-1 bg-accent-jade rounded-full" />
-              <span>隐私保护</span>
+              <span>{t.hero.trustPrivacy}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-1 h-1 bg-accent-gold rounded-full" />
-              <span>其它</span>
+              <span>{t.hero.trustOther}</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-1 h-1 bg-accent-jade rounded-full" />
-              <span>即时演算</span>
+              <span>{t.hero.trustInstant}</span>
             </div>
           </div>
         </motion.div>

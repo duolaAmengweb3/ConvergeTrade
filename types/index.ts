@@ -36,6 +36,7 @@ export interface Observation {
   content: string;
   category: 'environment' | 'posture' | 'objects' | 'lighting' | 'organization';
   importance: 'high' | 'medium' | 'low';
+  impact?: string;  // 对交易的具体影响
 }
 
 export interface Suggestion {
@@ -44,6 +45,8 @@ export interface Suggestion {
   description: string;
   relatedObservations: string[];
   completed: boolean;
+  priority?: 'urgent' | 'important' | 'optional';
+  effort?: 'easy' | 'medium' | 'hard';
 }
 
 // 开运物品推荐
@@ -52,6 +55,42 @@ export interface LuckyItem {
   item: string;
   reason: string;
   placement: string;
+  taboo?: string;  // 摆放禁忌
+}
+
+// 五行能量分析
+export interface FiveElementAnalysis {
+  wood: number;      // 木 0-100
+  fire: number;      // 火 0-100
+  earth: number;     // 土 0-100
+  metal: number;     // 金 0-100
+  water: number;     // 水 0-100
+  dominant: string;  // 最旺元素
+  lacking: string;   // 最缺元素
+  analysis: string;  // 五行格局分析
+}
+
+// 风水典籍引用
+export interface FengShuiWisdom {
+  classic: string;        // 典籍名称
+  quote: string;          // 原文引用
+  interpretation: string; // 解读与应用
+}
+
+// 风水口诀
+export interface FengShuiFormula {
+  name: string;     // 口诀名称
+  content: string;  // 口诀内容
+}
+
+// 布局评分
+export interface LayoutScore {
+  mingTang: number;     // 明堂开阔度 0-100
+  backSupport: number;  // 靠山稳固度 0-100
+  leftDragon: number;   // 青龙位能量 0-100
+  rightTiger: number;   // 白虎位能量 0-100
+  organization: number; // 整洁有序度 0-100
+  lighting: number;     // 光线适宜度 0-100
 }
 
 export interface AnalysisResult {
@@ -62,11 +101,17 @@ export interface AnalysisResult {
   summary: string;
   imageDescription: string;  // 观象师对照片的描述
   blessingWord: string;      // 开运箴言
+  fengShuiWisdom?: FengShuiWisdom;            // 风水典籍引用
+  formulas?: FengShuiFormula[];               // 风水口诀
+  fiveElementAnalysis?: FiveElementAnalysis;  // 五行能量分析
+  layoutScore?: LayoutScore;                   // 布局评分
   observations: Observation[];
   suggestions: Suggestion[];
   luckyItems: LuckyItem[];   // 开运物品推荐
+  tradingAdvice?: string;    // 交易策略建议
   concern: ConcernType;
   imageCount: number;
+  userImage?: string;        // 用户上传的图片 base64
 }
 
 // Upload state types

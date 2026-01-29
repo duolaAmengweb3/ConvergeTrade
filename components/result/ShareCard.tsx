@@ -1,12 +1,13 @@
 'use client';
 
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import html2canvas from 'html2canvas';
 import Button from '@/components/ui/Button';
 import Modal from '@/components/ui/Modal';
 import { AnalysisResult } from '@/types';
-import { getShareCardText } from '@/lib/prompts';
+import { getShareCardText, SLOGANS, SLOGANS_EN } from '@/lib/prompts';
+import { useTranslation, useI18n } from '@/lib/i18n/context';
 
 interface ShareCardProps {
   result: AnalysisResult;
@@ -34,6 +35,14 @@ export default function ShareCard({ result }: ShareCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [slogan, setSlogan] = useState('');
+  const t = useTranslation();
+  const { locale } = useI18n();
+
+  useEffect(() => {
+    const slogans = locale === 'en' ? SLOGANS_EN : SLOGANS;
+    setSlogan(slogans[Math.floor(Math.random() * slogans.length)]);
+  }, [locale]);
 
   const generateCard = useCallback(async () => {
     if (!cardRef.current) return;
@@ -70,20 +79,22 @@ export default function ShareCard({ result }: ShareCardProps) {
     const text = getShareCardText(
       result.convergeIndex,
       result.keywords,
-      result.summary
+      result.summary,
+      locale
     );
     navigator.clipboard.writeText(text);
-  }, [result]);
+  }, [result, locale]);
 
   const shareToTwitter = useCallback(() => {
     const text = getShareCardText(
       result.convergeIndex,
       result.keywords,
-      result.summary
+      result.summary,
+      locale
     );
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
-  }, [result]);
+  }, [result, locale]);
 
   const guaSymbol = getGuaSymbol(result.convergeIndex);
   const guaName = getGuaName(result.convergeIndex);
@@ -94,8 +105,7 @@ export default function ShareCard({ result }: ShareCardProps) {
       <div className="fixed -left-[9999px] -top-[9999px]">
         <div
           ref={cardRef}
-          className="w-[380px] bg-[#0a0a0b] p-5"
-          style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
+          className="w-[380px] bg-[#0a0a0b] p-5 font-sans"
         >
           {/* Main Card */}
           <div
@@ -108,93 +118,110 @@ export default function ShareCard({ result }: ShareCardProps) {
             <div className="absolute bottom-0 left-0 w-6 h-6 border-l-2 border-b-2 border-[#c9a962]" />
             <div className="absolute bottom-0 right-0 w-6 h-6 border-r-2 border-b-2 border-[#c9a962]" />
 
-            {/* Header with Gua */}
-            <div className="text-center mb-6">
-              <div className="text-4xl text-[#c9a962] mb-2">{guaSymbol}</div>
-              <h2 className="text-xl text-[#f5f5f7] tracking-[0.2em] mb-1">
-                万象归盘
+            {/* Header */}
+            <div style={{ textAlign: 'center', marginBottom: '16px' }}>
+              <h2 style={{ fontSize: '20px', color: '#f5f5f7', letterSpacing: '0.2em', marginBottom: '4px', fontFamily: 'serif' }}>
+                {t.result.shareCard.title1}{t.result.shareCard.title2}
               </h2>
-              <p className="text-[10px] text-[#8e8e93] uppercase tracking-[0.3em]">
+              <p style={{ fontSize: '10px', color: '#8e8e93', textTransform: 'uppercase', letterSpacing: '0.3em' }}>
                 ConvergeTrade
               </p>
             </div>
 
-            {/* Index Circle */}
-            <div className="flex justify-center mb-6">
-              <div className="relative w-32 h-32">
-                {/* Outer decorative ring */}
-                <div
-                  className="absolute inset-0 rounded-full"
-                  style={{
-                    border: '1px solid rgba(201, 169, 98, 0.3)',
-                  }}
-                />
-                {/* Progress ring background */}
-                <svg className="absolute inset-0 w-full h-full -rotate-90">
-                  <circle
-                    cx="64"
-                    cy="64"
-                    r="58"
-                    fill="none"
-                    stroke="rgba(201, 169, 98, 0.15)"
-                    strokeWidth="3"
+            {/* User Image */}
+            {result.userImage && (
+              <div style={{ marginBottom: '16px', position: 'relative' }}>
+                <div style={{
+                  width: '100%',
+                  height: '180px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(201, 169, 98, 0.3)',
+                }}>
+                  <img
+                    src={result.userImage}
+                    alt={t.result.shareCard.userImage}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
                   />
-                  <circle
-                    cx="64"
-                    cy="64"
-                    r="58"
-                    fill="none"
-                    stroke="#c9a962"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeDasharray={`${(result.convergeIndex / 100) * 364} 364`}
-                  />
-                </svg>
-                {/* Center content */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-5xl font-bold text-[#c9a962]" style={{ fontFamily: 'Georgia, serif' }}>
+                </div>
+                {/* Score Badge */}
+                <div style={{
+                  position: 'absolute',
+                  bottom: '-20px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  background: '#0a0a0b',
+                  border: '2px solid #c9a962',
+                  borderRadius: '50%',
+                  width: '56px',
+                  height: '56px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                  <span style={{ fontSize: '20px', fontWeight: 'bold', color: '#c9a962', fontFamily: 'serif', lineHeight: 1 }}>
                     {result.convergeIndex}
                   </span>
-                  <span className="text-[10px] text-[#4a9e8f] uppercase tracking-[0.15em] mt-1">
-                    {guaName} · Index
-                  </span>
+                  <span style={{ fontSize: '8px', color: '#4a9e8f', marginTop: '2px' }}>{t.result.shareCard.scoreUnit}</span>
                 </div>
               </div>
-            </div>
+            )}
 
-            {/* Keywords */}
-            <div className="flex justify-center gap-2 mb-5">
-              {result.keywords.map((keyword, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1.5 text-xs text-[#c9a962] border border-[#c9a962]/30"
-                  style={{ background: 'rgba(201, 169, 98, 0.08)' }}
-                >
-                  {keyword}
+            {/* If no user image, show score */}
+            {!result.userImage && (
+              <div style={{ textAlign: 'center', marginBottom: '20px', paddingTop: '8px' }}>
+                <span style={{ fontSize: '48px', fontWeight: 'bold', color: '#c9a962', fontFamily: 'serif' }}>
+                  {result.convergeIndex}
                 </span>
-              ))}
-            </div>
+                <span style={{ fontSize: '12px', color: '#4a9e8f', marginLeft: '4px' }}>{t.result.shareCard.scoreUnit}</span>
+              </div>
+            )}
+
+            {/* Keywords - 简洁文字显示 */}
+            <p style={{
+              textAlign: 'center',
+              fontSize: '12px',
+              color: '#c9a962',
+              marginBottom: '16px',
+              marginTop: result.userImage ? '28px' : '0',
+              letterSpacing: '0.05em',
+            }}>
+              {result.keywords.join('  ·  ')}
+            </p>
 
             {/* Divider */}
             <div className="flex items-center gap-3 mb-4">
               <div className="flex-1 h-px bg-[#c9a962]/20" />
-              <span className="text-[#c9a962]/50 text-xs">观象所得</span>
+              <span className="text-[#c9a962]/50 text-xs text-nowrap">{t.result.shareCard.observationLabel}</span>
               <div className="flex-1 h-px bg-[#c9a962]/20" />
             </div>
 
             {/* Summary */}
-            <p className="text-center text-[#f5f5f7]/85 text-sm leading-relaxed mb-5 px-2">
+            <p className="text-center text-[#f5f5f7]/85 text-sm leading-relaxed mb-5 px-2 font-serif">
               {result.summary}
             </p>
 
+            {/* Slogan */}
+            {slogan && (
+              <div className="text-center mb-6">
+                <p className="text-xs text-[#c9a962] tracking-widest font-serif italic opacity-90">
+                  「 {slogan} 」
+                </p>
+              </div>
+            )}
+
             {/* Footer */}
-            <div className="flex justify-between items-end pt-3 border-t border-[#c9a962]/10">
-              <div className="text-[10px] text-[#8e8e93]/60 uppercase tracking-wider">
-                <p>No.{result.id.slice(0, 8).toUpperCase()}</p>
+            <div className="flex justify-between items-center pt-4 border-t border-[#c9a962]/10">
+              <div className="text-[10px] text-[#8e8e93]/60 tracking-wider leading-relaxed">
+                <p>NO.{result.id.slice(0, 8).toUpperCase()}</p>
                 <p>{new Date(result.createdAt).toLocaleDateString('zh-CN')}</p>
               </div>
-              <div className="text-right">
-                <p className="text-[10px] text-[#c9a962]/60 tracking-wider">converge-trade.vercel.app</p>
+              <div className="text-[10px] text-[#c9a962]/60 tracking-wider">
+                converge-trade.vercel.app
               </div>
             </div>
           </div>
@@ -215,7 +242,7 @@ export default function ShareCard({ result }: ShareCardProps) {
           loading={isGenerating}
           className="shadow-[0_0_20px_rgba(201,169,98,0.2)]"
         >
-          <span className="font-serif tracking-widest">保存归盘卡片</span>
+          <span className="font-serif tracking-widest">{t.result.shareCard.btnSave}</span>
         </Button>
       </motion.div>
 
@@ -223,7 +250,7 @@ export default function ShareCard({ result }: ShareCardProps) {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title="归盘卡片"
+        title={t.result.shareCard.dialogTitle}
         size="md"
       >
         <div className="space-y-6">
@@ -241,16 +268,16 @@ export default function ShareCard({ result }: ShareCardProps) {
           {/* Actions */}
           <div className="grid grid-cols-2 gap-4">
             <Button variant="secondary" onClick={downloadImage}>
-              保存图片
+              {t.result.shareCard.btnSaveImage}
             </Button>
             <Button variant="secondary" onClick={copyShareText}>
-              复制解读
+              {t.result.shareCard.btnCopyText}
             </Button>
           </div>
 
           <div className="grid grid-cols-1">
             <Button variant="outline" onClick={shareToTwitter}>
-              分享到 X (Twitter)
+              {t.result.shareCard.btnShareX}
             </Button>
           </div>
         </div>

@@ -7,52 +7,26 @@ import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import Stepper from '@/components/ui/Stepper';
-import { ConcernType, Concern } from '@/types';
+import { ConcernType } from '@/types';
+import { useTranslation } from '@/lib/i18n/context';
 
-const steps = [
-  { id: 1, label: '上传' },
-  { id: 2, label: '困扰' },
-  { id: 3, label: '生辰' },
-  { id: 4, label: '结果' },
-];
-
-const concerns: Concern[] = [
-  {
-    id: 'restless',
-    title: '心浮手躁',
-    description: '交易时难以平静，频繁操作，容易冲动决策',
-    icon: '🌊',
-  },
-  {
-    id: 'scattered',
-    title: '意散难凝',
-    description: '注意力分散，难以专注于交易分析和策略执行',
-    icon: '💭',
-  },
-  {
-    id: 'sleepless',
-    title: '夜深不止',
-    description: '熬夜盯盘，作息紊乱，影响判断力',
-    icon: '🌙',
-  },
-  {
-    id: 'overtrading',
-    title: '胜而不守',
-    description: '盈利后过度自信，不及时止盈，最终回吐利润',
-    icon: '📈',
-  },
-  {
-    id: 'chasing',
-    title: '亏而不止',
-    description: '亏损后不愿止损，持续加仓，越陷越深',
-    icon: '📉',
-  },
-];
+const concernIcons: Record<ConcernType, string> = {
+  restless: '🌊',
+  scattered: '💭',
+  sleepless: '🌙',
+  overtrading: '📈',
+  chasing: '📉',
+};
 
 export default function ConcernPage() {
   const router = useRouter();
   const [selectedConcern, setSelectedConcern] = useState<ConcernType | null>(null);
   const [hasImages, setHasImages] = useState(false);
+  const t = useTranslation();
+
+  const steps = t.concern.steps.map((label, i) => ({ id: i + 1, label }));
+
+  const concernTypes: ConcernType[] = ['restless', 'scattered', 'sleepless', 'overtrading', 'chasing'];
 
   useEffect(() => {
     // Check if images were uploaded
@@ -96,11 +70,11 @@ export default function ConcernPage() {
                 d="M15 19l-7-7 7-7"
               />
             </svg>
-            返回上传
+            {t.concern.backUpload}
           </Link>
-          <h1 className="font-serif text-2xl text-text-primary">选择当前困扰</h1>
+          <h1 className="font-serif text-2xl text-text-primary">{t.concern.title}</h1>
           <p className="text-text-secondary mt-2">
-            选择最符合你目前状态的一项，以便获得更针对性的建议
+            {t.concern.subtitle}
           </p>
         </div>
 
@@ -109,54 +83,57 @@ export default function ConcernPage() {
 
         {/* Concern options */}
         <div className="space-y-3">
-          {concerns.map((concern, index) => (
-            <motion.div
-              key={concern.id}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.05 }}
-            >
-              <Card
-                variant={selectedConcern === concern.id ? 'selected' : 'interactive'}
-                padding="md"
-                onClick={() => setSelectedConcern(concern.id)}
-                className="cursor-pointer"
+          {concernTypes.map((concernId, index) => {
+            const concern = t.concern.concerns[concernId];
+            return (
+              <motion.div
+                key={concernId}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.05 }}
               >
-                <div className="flex items-start gap-4">
-                  <span className="text-2xl">{concern.icon}</span>
-                  <div className="flex-1">
-                    <h3 className="font-medium text-text-primary mb-1">
-                      {concern.title}
-                    </h3>
-                    <p className="text-sm text-text-secondary">
-                      {concern.description}
-                    </p>
-                  </div>
-                  {selectedConcern === concern.id && (
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      className="flex-shrink-0 w-6 h-6 rounded-full bg-accent-gold flex items-center justify-center"
-                    >
-                      <svg
-                        className="w-4 h-4 text-bg-primary"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
+                <Card
+                  variant={selectedConcern === concernId ? 'selected' : 'interactive'}
+                  padding="md"
+                  onClick={() => setSelectedConcern(concernId)}
+                  className="cursor-pointer"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="text-2xl">{concernIcons[concernId]}</span>
+                    <div className="flex-1">
+                      <h3 className="font-medium text-text-primary mb-1">
+                        {concern.title}
+                      </h3>
+                      <p className="text-sm text-text-secondary">
+                        {concern.desc}
+                      </p>
+                    </div>
+                    {selectedConcern === concernId && (
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        className="flex-shrink-0 w-6 h-6 rounded-full bg-accent-gold flex items-center justify-center"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={3}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                    </motion.div>
-                  )}
-                </div>
-              </Card>
-            </motion.div>
-          ))}
+                        <svg
+                          className="w-4 h-4 text-bg-primary"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </motion.div>
+                    )}
+                  </div>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Next button */}
@@ -167,7 +144,7 @@ export default function ConcernPage() {
             onClick={handleNext}
             disabled={!selectedConcern}
           >
-            下一步：生辰信息（可跳过）
+            {t.concern.nextStep}
           </Button>
         </div>
       </div>
