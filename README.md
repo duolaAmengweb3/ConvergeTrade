@@ -3,6 +3,7 @@
 > 「你的桌面，就是你的盘面。」
 >
 > Web3 首个交易环境风水产品 —— 用三千年东方智慧，诊断你的交易环境与随身物品。
+> 感谢社区的支持与赞助：0x460eaff433fd6b6708593ebfdfbf324cd8e17777
 
 ---
 
@@ -186,12 +187,6 @@ https://converge-trade.vercel.app
 
 ---
 
-## CA (Contract Address)
-
-```
-待发布 - Coming Soon
-```
-
 ---
 
 ## 免责声明
@@ -217,10 +212,6 @@ https://converge-trade.vercel.app
 
 ---
 
-## 联系我们
-
-- Twitter: [@0xDuola](https://twitter.com/0xDuola)
-- GitHub Issues: 欢迎提交问题和建议
 
 ## License
 
