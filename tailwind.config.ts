@@ -10,22 +10,29 @@ const config: Config = {
     extend: {
       colors: {
         bg: {
-          primary: '#0a0a0b',
-          secondary: '#141416',
-          tertiary: '#1c1c1f',
+          primary: '#0C0F12', // 墨色 - Deep ink
+          secondary: '#15191E', //  lighter ink
+          tertiary: '#1F2429', // e.g. card backgrounds
+          paper: '#F7F4ED', // 宣纸 - Rice paper
         },
         text: {
-          primary: '#f5f5f7',
-          secondary: '#8e8e93',
+          primary: '#EFECE5', // 纸白
+          secondary: '#8C9196', // 也就是墨灰
+          muted: '#5C6166',
         },
         accent: {
-          gold: '#c9a962',
-          jade: '#4a9e8f',
+          vermilion: '#C04851', // 朱砂 - Cinnabar/Vermilion
+          bronze: '#C9A962', // 铜 - used to be gold, kept close but renamed intent
+          jade: '#588C7E', // 黛绿 - Deep Jade
+          indigo: '#30475E', // 靛青
+          gold: '#D4AF37', // 鎏金
         },
-        border: '#2c2c2e',
+        border: '#2A3036',
       },
       fontFamily: {
         serif: ['Noto Serif SC', 'serif'],
+        calligraphy: ['Zhi Mang Xing', 'Ma Shan Zheng', 'cursive'],
+        cursive: ['Long Cang', 'cursive'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
       },

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Long+Cang&family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -27,7 +27,21 @@ body {
   overflow-x: hidden;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Noto Serif SC', 'Inter', serif;
+  /* Default to Serif for Guoxue feel */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 body {
@@ -105,6 +119,7 @@ body {
   from {
     stroke-dashoffset: var(--ring-circumference);
   }
+
   to {
     stroke-dashoffset: var(--ring-offset);
   }
@@ -116,9 +131,12 @@ body {
 
 /* Pulse glow effect */
 @keyframes pulse-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 20px rgba(201, 169, 98, 0.3);
   }
+
   50% {
     box-shadow: 0 0 40px rgba(201, 169, 98, 0.5);
   }
@@ -133,6 +151,7 @@ body {
   0% {
     transform: translateY(-100%);
   }
+
   100% {
     transform: translateY(100%);
   }
@@ -140,4 +159,58 @@ body {
 
 .animate-scan {
   animation: scan 2s ease-in-out infinite;
+}
+
+/* Performance-optimized floating animation for Hero */
+@keyframes float-element {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float-element {
+  animation: float-element 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Delayed fade-in animation */
+@keyframes fade-in-delayed {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-delayed {
+  animation: fade-in-delayed 0.8s ease-out 1.5s forwards;
+  opacity: 0;
+}
+
+/* Slow bounce animation for scroll indicator */
+@keyframes bounce-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 1.5s ease-in-out infinite;
+  will-change: transform;
 }
