@@ -51,6 +51,12 @@ export const en: TranslationKeys = {
       desc: 'Upload item photo to check compatibility',
       btn: 'Start Matching',
     },
+    palmReading: {
+      title: 'Palm Reading',
+      subtitle: 'Destiny Analysis',
+      desc: 'Upload palm photo to reveal trading potential',
+      btn: 'Start Reading',
+    },
   },
 
   // Landing Page - Value Cards
@@ -477,6 +483,60 @@ export const en: TranslationKeys = {
         btnSave: 'Save Card',
       },
       btnNewAnalysis: 'Analyze New Item',
+    },
+  },
+
+  // Palm Reading
+  palm: {
+    upload: {
+      steps: ['Upload Palm', 'Birth Info', 'Reading'],
+      title: 'Upload Palm Photo',
+      subtitle: 'Capture your palm to reveal destiny and trading potential',
+      handTypeLabel: 'Select hand to analyze',
+      rightHand: 'Right Hand',
+      rightHandDesc: 'Developed traits',
+      leftHand: 'Left Hand',
+      leftHandDesc: 'Innate potential',
+      guide: {
+        title: 'Photo Tips',
+        tip1: 'Palm facing up, fingers naturally spread',
+        tip2: 'Even lighting, clear palm lines visible',
+        tip3: 'Palm should fill most of the frame',
+        tip4: 'Avoid back of hand, fist, or blurry photos',
+      },
+      nextStep: 'Next: Birth Info',
+    },
+    birth: {
+      title: 'Birth Info (Optional)',
+      subtitle: 'Providing birth info allows cross-validation with BaZi for better accuracy',
+      optional: 'This step is optional, you can skip and proceed with palm reading',
+      btnAnalyze: 'Start Palm Reading',
+      btnSkip: 'Skip, Analyze Directly',
+    },
+    generating: {
+      title: 'Reading your palm...',
+      invalidPalm: 'Cannot Identify Palm',
+      invalidPalmHint: 'Please upload a clear photo of your palm facing up, fingers spread, with good lighting',
+      phases: {
+        observe: 'Observe',
+        observeDesc: 'Analyzing hand shape, lines, mounts...',
+        analyze: 'Interpret',
+        analyzeDesc: 'Reading three main lines, eight mounts...',
+        converge: 'Conclude',
+        convergeDesc: 'Generating palm reading...',
+      },
+    },
+    result: {
+      fortuneIndex: 'Fortune Index',
+      tradingPotential: 'Trading Potential',
+      mainLines: 'Three Main Lines',
+      auxLines: 'Auxiliary Lines',
+      mounds: 'Eight Mounts',
+      specialPatterns: 'Special Patterns',
+      tradingAdvice: 'Trading Advice',
+      classics: 'Classic References',
+      formulas: 'Palmistry Formulas',
+      btnNewAnalysis: 'Read Again',
     },
   },
 };
